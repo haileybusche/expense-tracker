@@ -1,0 +1,26 @@
+<div class="card shadow-sm p-4">
+  @if (editingExpense()) {
+    <h3>Edit Expense</h3>
+    <form (ngSubmit)="update()">
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        <input type="text" class="form-control" name="title" [(ngModel)]="editingExpense()!.title" required>
+      </div>
+      
+      <div class="mb-3">
+        <label class="form-label">Amount ($)</label>
+        <input type="number" class="form-control" name="amount" [(ngModel)]="editingExpense()!.amount" required>
+      </div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-warning">Update Expense</button>
+        <button type="button" class="btn btn-secondary" routerLink="/">Cancel</button>
+      </div>
+    </form>
+  } @else {
+    <div class="alert alert-danger">
+      Expense not found! 
+      <button class="btn btn-link" routerLink="/">Go Back</button>
+    </div>
+  }
+</div>
