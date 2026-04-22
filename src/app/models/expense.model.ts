@@ -1,7 +1,9 @@
 export interface Expense {
-  id: number;
+  id?: string;
   title: string;
   amount: number;
   category: string;
-  date: Date;
+  date: string;
+  type: string;
+  notes?: string;
 }

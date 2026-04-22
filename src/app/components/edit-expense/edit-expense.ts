@@ -1,12 +1,13 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, effect } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ExpenseService } from '../../services/expense.service';
 import { FormsModule } from '@angular/forms';
 import { Expense } from '../../models/expense.model';
+import { CommonModule } from '@angular/common';
 
 @Component({
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, CommonModule],
   templateUrl: './edit-expense.html'
 })
 export class EditExpenseComponent implements OnInit {
@@ -16,17 +17,28 @@ export class EditExpenseComponent implements OnInit {
 
   editingExpense = signal<Expense | undefined>(undefined);
 
-  ngOnInit() {
-    const id = Number(this.route.snapshot.paramMap.get('id'));
-    const found = this.expenseService.expenses().find(e => e.id === id);
-    this.editingExpense.set(found ? { ...found } : undefined);
+  constructor() {
+    effect(() => {
+      const id = this.route.snapshot.paramMap.get('id');
+      const allExpenses = this.expenseService.expenses() as Expense[];
+      
+      if (id && allExpenses.length > 0 && !this.editingExpense()) {
+        const found = allExpenses.find(e => e.id === id);
+        if (found) {
+          this.editingExpense.set({ ...found });
+        }
+      }
+    });
   }
 
-  update() {
+  ngOnInit() {
+  }
+
+  async update() {
     const updated = this.editingExpense();
-    if (updated) {
-      this.expenseService.updateExpense(updated);
-      this.router.navigate(['/']);
+    if (updated && updated.id) {
+      await this.expenseService.updateExpense(updated);
+      this.router.navigate(['/view-expenses']);
     }
   }
 }

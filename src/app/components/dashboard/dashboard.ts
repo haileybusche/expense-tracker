@@ -1,6 +1,7 @@
 import { Component, inject, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ExpenseService } from '../../services/expense.service';
+import { Expense } from '../../models/expense.model';
 
 @Component({
   selector: 'app-dashboard',
@@ -9,19 +10,21 @@ import { ExpenseService } from '../../services/expense.service';
   templateUrl: './dashboard.html'
 })
 export class DashboardComponent {
-  expenseService = inject(ExpenseService);
+  private expenseService = inject(ExpenseService);
 
-  totalExpenses = computed(() => 
-    this.expenseService.expenses().reduce((sum, e) => sum + e.amount, 0)
-  );
+expenses = this.expenseService.expenses;
 
-  count = computed(() => this.expenseService.expenses().length);
+totalExpenses = computed(() =>
+  (this.expenses() as Expense[]).reduce((sum, e) => sum + e.amount, 0)
+);
 
-  highestExpense = computed(() => 
-    Math.max(0, ...this.expenseService.expenses().map(e => e.amount))
-  );
+count = computed(() => (this.expenses() as Expense[]).length);
 
-  averageExpense = computed(() => 
+highestExpense = computed(() =>
+  Math.max(0, ...(this.expenses() as Expense[]).map(e => e.amount))
+);
+
+  averageExpense = computed(() =>
     this.count() > 0 ? this.totalExpenses() / this.count() : 0
   );
 }

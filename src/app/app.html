@@ -1,23 +1,19 @@
-<nav class="navbar navbar-expand navbar-dark bg-dark mb-4">
-  <div class="container">
-    <a class="navbar-brand" routerLink="/">Expense Tracker</a>
-    
-    <div class="navbar-nav ms-auto">
-<a class="btn btn-outline-light ms-2" 
-   routerLink="/" 
-   [routerLinkActiveOptions]="{exact: true}"
-   routerLinkActive="active btn-light text-dark">Dashboard</a>
-
-<a class="btn btn-outline-light ms-2" 
-   routerLink="/add" 
-   routerLinkActive="active btn-light text-dark">Add Expense</a>
-
-<a class="btn btn-outline-light ms-2" 
-   routerLink="/view-expenses" 
-   routerLinkActive="active btn-light text-dark">View Expenses</a>
-    </div>
+<mat-toolbar color="primary" class="mat-elevation-z4 mb-4">
+  <span>Expense Tracker</span>
+  <span class="spacer"></span>
+  
+  <div class="nav-links">
+    <button mat-button routerLink="/" 
+            [routerLinkActiveOptions]="{exact: true}" 
+            routerLinkActive="active-link">Dashboard</button>
+            
+    <button mat-button routerLink="/add" 
+            routerLinkActive="active-link">Add Expense</button>
+            
+    <button mat-button routerLink="/view-expenses" 
+            routerLinkActive="active-link">View Expenses</button>
   </div>
-</nav>
+</mat-toolbar>
 
 <div class="container">
   <router-outlet></router-outlet>

@@ -1,39 +1,40 @@
-<div class="card shadow-sm mt-4">
-  <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
-    <h4 class="mb-0">My Expenses</h4>
-    <span class="badge bg-light text-dark">Total Items: {{ expenseService.expenses().length }}</span>
-  </div>
-  <div class="card-body">
-    <table class="table table-hover">
-      <thead>
-        <tr>
-          <th>Description</th>
-          <th>Amount</th>
-          <th>Category</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (item of expenseService.expenses(); track item.id) {
-          <tr>
-            <td class="align-middle">{{ item.title }}</td>
-            <td class="align-middle">${{ item.amount | number:'1.2-2' }}</td>
-            <td class="align-middle">
-              <span class="badge bg-secondary">{{ item.category }}</span>
-            </td>
-            <td>
-              <button class="btn btn-sm btn-warning me-2" [routerLink]="['/edit', item.id]">Edit</button>
-              <button class="btn btn-sm btn-danger" (click)="expenseService.deleteExpense(item.id)">Delete</button>
-            </td>
-          </tr>
-        } @empty {
-          <tr>
-            <td colspan="4" class="text-center py-5 text-muted">
-              No expenses recorded yet.
-            </td>
-          </tr>
-        }
-      </tbody>
-    </table>
+<div class="container mat-elevation-z8" style="margin-top: 20px; border-radius: 8px; overflow: hidden;">
+  <table mat-table [dataSource]="$any(expenseService.expenses())" class="full-width-table">
+
+    <ng-container matColumnDef="title">
+      <th mat-header-cell *matHeaderCellDef> Description </th>
+      <td mat-cell *matCellDef="let expense"> {{expense.title}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="category">
+      <th mat-header-cell *matHeaderCellDef> Category </th>
+      <td mat-cell *matCellDef="let expense"> 
+        <span class="category-badge">{{expense.category}}</span> 
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="amount">
+      <th mat-header-cell *matHeaderCellDef> Amount </th>
+      <td mat-cell *matCellDef="let expense"> {{expense.amount | currency}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef> Actions </th>
+      <td mat-cell *matCellDef="let expense">
+        <button mat-icon-button color="primary" [routerLink]="['/edit', expense.id]">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" (click)="deleteExpense(expense.id)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="['title', 'category', 'amount', 'actions']"></tr>
+    <tr mat-row *matRowDef="let row; columns: ['title', 'category', 'amount', 'actions'];"></tr>
+  </table>
+  
+  <div *ngIf="$any(expenseService.expenses()).length === 0" style="padding: 20px; text-align: center;">
+    No expenses found. Start by adding one!
   </div>
 </div>
